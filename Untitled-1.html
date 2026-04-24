@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Programme Nutrition CR7</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #D4A843;
+    --gold-light: #F0C96A;
+    --dark: #0A0A0A;
+    --dark2: #111111;
+    --dark3: #1A1A1A;
+    --dark4: #222222;
+    --text: #E8E8E8;
+    --text-muted: #888;
+    --green: #4CAF6E;
+    --red: #E05252;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--dark);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+    padding: 0 0 60px;
+  }
+
+  /* HERO */
+  .hero {
+    background: linear-gradient(160deg, #0A0A0A 0%, #1A1000 60%, #0A0A0A 100%);
+    border-bottom: 1px solid #2a2000;
+    padding: 48px 24px 36px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -80px; left: 50%; transform: translateX(-50%);
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(212,168,67,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-badge {
+    display: inline-block;
+    background: linear-gradient(90deg, var(--gold), var(--gold-light));
+    color: #000;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 11px;
+    letter-spacing: 3px;
+    padding: 4px 14px;
+    border-radius: 2px;
+    margin-bottom: 16px;
+  }
+  .hero h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(42px, 10vw, 72px);
+    letter-spacing: 4px;
+    line-height: 1;
+    color: #fff;
+    margin-bottom: 8px;
+  }
+  .hero h1 span { color: var(--gold); }
+  .hero p {
+    font-size: 13px;
+    color: var(--text-muted);
+    letter-spacing: 1px;
+    font-weight: 300;
+  }
+
+  /* STATS BAR */
+  .stats-bar {
+    display: flex;
+    gap: 1px;
+    background: #1a1a1a;
+    border-bottom: 1px solid #2a2a2a;
+  }
+  .stat {
+    flex: 1;
+    padding: 18px 12px;
+    text-align: center;
+    background: var(--dark2);
+  }
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    color: var(--gold);
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 10px;
+    color: var(--text-muted);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-top: 4px;
+  }
+
+  /* TAGS */
+  .tags {
+    display: flex;
+    gap: 8px;
+    padding: 20px 20px 0;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .tag {
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 5px 12px;
+    border-radius: 2px;
+    font-weight: 600;
+    border: 1px solid;
+  }
+  .tag-halal { border-color: var(--green); color: var(--green); }
+  .tag-no { border-color: var(--red); color: var(--red); }
+  .tag-gold { border-color: var(--gold); color: var(--gold); }
+
+  /* SECTION */
+  .section {
+    padding: 32px 20px 0;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    letter-spacing: 3px;
+    color: var(--gold);
+    border-left: 3px solid var(--gold);
+    padding-left: 12px;
+    margin-bottom: 16px;
+  }
+
+  /* MEAL CARD */
+  .meal-card {
+    background: var(--dark3);
+    border: 1px solid #2a2a2a;
+    border-radius: 4px;
+    margin-bottom: 12px;
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+  .meal-card:hover { border-color: #3a3a2a; }
+  .meal-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    background: var(--dark4);
+    border-bottom: 1px solid #2a2a2a;
+  }
+  .meal-icon {
+    font-size: 22px;
+    width: 36px;
+    text-align: center;
+  }
+  .meal-time {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 16px;
+    letter-spacing: 2px;
+    color: var(--gold);
+  }
+  .meal-name {
+    font-size: 11px;
+    color: var(--text-muted);
+    letter-spacing: 1px;
+    margin-top: 1px;
+  }
+  .meal-cal {
+    margin-left: auto;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 20px;
+    color: var(--text-muted);
+  }
+  .meal-cal span { font-size: 11px; letter-spacing: 1px; }
+
+  .meal-body { padding: 14px 16px; }
+  .food-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 7px 0;
+    border-bottom: 1px solid #222;
+    font-size: 13px;
+  }
+  .food-item:last-child { border-bottom: none; }
+  .food-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--gold);
+    flex-shrink: 0;
+  }
+  .food-dot.green { background: var(--green); }
+  .food-name { flex: 1; }
+  .food-qty {
+    font-size: 11px;
+    color: var(--text-muted);
+    letter-spacing: 0.5px;
+  }
+
+  /* RULES */
+  .rules-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .rule-card {
+    background: var(--dark3);
+    border: 1px solid #2a2a2a;
+    border-radius: 4px;
+    padding: 16px;
+  }
+  .rule-card.forbidden { border-color: #3a1a1a; background: #150a0a; }
+  .rule-card.allowed { border-color: #1a3a1a; background: #0a150a; }
+  .rule-icon { font-size: 20px; margin-bottom: 8px; }
+  .rule-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 14px;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+    color: var(--text-muted);
+  }
+  .rule-card.forbidden .rule-title { color: var(--red); }
+  .rule-card.allowed .rule-title { color: var(--green); }
+  .rule-item { font-size: 12px; color: var(--text-muted); padding: 2px 0; }
+
+  /* WEEK TOGGLE */
+  .week-tabs {
+    display: flex;
+    gap: 1px;
+    background: #1a1a1a;
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: 16px;
+  }
+  .week-tab {
+    flex: 1;
+    padding: 10px 6px;
+    text-align: center;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 13px;
+    letter-spacing: 1.5px;
+    color: var(--text-muted);
+    background: var(--dark3);
+    cursor: pointer;
+    transition: all 0.15s;
+    border: none;
+    outline: none;
+  }
+  .week-tab.active {
+    background: var(--gold);
+    color: #000;
+  }
+
+  /* HYDRATION */
+  .hydro-bar {
+    background: var(--dark3);
+    border: 1px solid #2a2a2a;
+    border-radius: 4px;
+    padding: 16px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .hydro-icon { font-size: 28px; }
+  .hydro-text h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 18px;
+    letter-spacing: 2px;
+    color: #5BB8F5;
+  }
+  .hydro-text p { font-size: 12px; color: var(--text-muted); margin-top: 3px; }
+
+  /* TIPS */
+  .tip-item {
+    display: flex;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid #1a1a1a;
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+  .tip-item:last-child { border-bottom: none; }
+  .tip-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 18px;
+    color: var(--gold);
+    flex-shrink: 0;
+    width: 20px;
+  }
+
+  /* FOOTER */
+  .footer {
+    margin-top: 40px;
+    padding: 20px;
+    text-align: center;
+    font-size: 11px;
+    color: #444;
+    letter-spacing: 1px;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #2a2a2a, transparent);
+    margin: 32px 20px 0;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">PROGRAMME PERSONNALISÉ</div>
+  <h1>FUEL LIKE <span>CR7</span></h1>
+  <p>PERTE DE GRAISSE · SANS GLUTEN · SANS LACTOSE · HALAL</p>
+</div>
+
+<!-- STATS BAR -->
+<div class="stats-bar">
+  <div class="stat">
+    <div class="stat-num">~1600</div>
+    <div class="stat-label">Calories/jour</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">130g</div>
+    <div class="stat-label">Protéines</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">80g</div>
+    <div class="stat-label">Glucides</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">60g</div>
+    <div class="stat-label">Lipides</div>
+  </div>
+</div>
+
+<!-- TAGS -->
+<div class="tags">
+  <div class="tag tag-halal">✓ Halal</div>
+  <div class="tag tag-no">✗ Sans gluten</div>
+  <div class="tag tag-no">✗ Sans lactose</div>
+  <div class="tag tag-gold">↓ Perte de graisse</div>
+</div>
+
+<!-- REPAS -->
+<div class="section">
+  <div class="section-title">REPAS QUOTIDIENS</div>
+
+  <!-- Petit-dej -->
+  <div class="meal-card">
+    <div class="meal-header">
+      <div class="meal-icon">🌅</div>
+      <div>
+        <div class="meal-time">PETIT-DÉJEUNER</div>
+        <div class="meal-name">7H00 — 8H00</div>
+      </div>
+      <div class="meal-cal">~400 <span>kcal</span></div>
+    </div>
+    <div class="meal-body">
+      <div class="food-item"><div class="food-dot"></div><div class="food-name">Œufs entiers (bouillis ou brouillés)</div><div class="food-qty">3 œufs</div></div>
+      <div class="food-item"><div class="food-dot green"></div><div class="food-name">Avocat</div><div class="food-qty">½ avocat</div></div>
+      <div class="food-item"><div class="food-dot green"></div><div class="food-name">Tomates cerises</div><div class="food-qty">handful</div></div>
+      <div class="food-item"><div class="food-dot"></div><div class="food-name">Café noir (sans sucre ni lait)</div><div class="food-qty">1 tasse</div></div>
+    </div>
+  </div>
+
+  <!-- Collation -->
+  <div class="meal-card">
+    <div class="meal-header">
+      <div class="meal-icon">🍎</div>
+      <div>
+        <div class="meal-time">COLLATION MATIN</div>
+        <div class="meal-name">10H30 — 11H00</div>
+      </div>
+      <div class="meal-cal">~150 <span>kcal</span></div>
+    </div>
+    <div class="meal-body">
+      <div class="food-item"><div class="food-dot"></div><div class="food-name">Amandes (non salées)</div><div class="food-qty">20g</div></div>
+      <div class="food-item"><div class="food-dot green"></div><div class="food-name">1 pomme ou poire</div><div class="food-qty">1 fruit</div></div>
+    </div>
+  </div>
+
+  <!-- Déjeuner -->
+  <div class="meal-card">
+    <div class="meal-header">
+      <div class="meal-icon">☀️</div>
+      <div>
+        <div class="meal-time">DÉJEUNER</div>
+        <div class="meal-name">12H30 — 13H30</div>
+      </div>
+      <div class="meal-cal">~550 <span>kcal</span></div>
+    </div>
+    <div class="meal-body">
+      <div class="food-item"><div class="food-dot"></div><div class="food-name">Blanc de poulet grillé (halal)</div><div class="food-qty">180g</div></div>
+      <div class="food-item"><div class="food-dot green"></div><div class="food-name">Brocoli + courgettes vapeur</div><div class="food-qty">200g</div></div>
+      <div class="food-item"><div class="food-dot green"></div><div class="food-name">Salade verte + concombre</div><div class="food-qty">grande assiette</div></div>
+      <div class="food-item"><div class="food-dot"></div><div class="food-name">Huile d'olive + citron (assaisonnement)</div><div class="food-qty">1 c.s.</div></div>
+    </div>
+  </div>
+
+  <!-- Collation après-midi -->
+  <div class="meal-card">
+    <div class="meal-header">
+      <div class="meal-icon">🥚</div>
+      <div>
+        <div class="meal-time">COLLATION APRÈS-MIDI</div>
+        <div class="meal-name">16H00 — 17H00</div>
+      </div>
+      <div class="meal-cal">~150 <span>kcal</span></div>
+    </div>
+    <div class="meal-body">
+      <div class="food-item"><div class="food-dot"></div><div class="food-name">Œufs durs</div><div class="food-qty">2 œufs</div></div>
+      <div class="food-item"><div class="food-dot green"></div><div class="food-name">Bâtonnets de carotte ou concombre</div><div class="food-qty">à volonté</div></div>
+    </div>
+  </div>
+
+  <!-- Dîner -->
+  <div class="meal-card">
+    <div class="meal-header">
+      <div class="meal-icon">🌙</div>
+      <div>
+        <div class="meal-time">DÎNER</div>
+        <div class="meal-name">19H30 — 20H30</div>
+      </div>
+      <div class="meal-cal">~350 <span>kcal</span></div>
+    </div>
+    <div class="meal-body">
+      <div class="food-item"><div class="food-dot"></div><div class="food-name">Filet de saumon ou tilapia grillé</div><div class="food-qty">160g</div></div>
+      <div class="food-item"><div class="food-dot green"></div><div class="food-name">Épinards sautés à l'ail</div><div class="food-qty">150g</div></div>
+      <div class="food-item"><div class="food-dot green"></div><div class="food-name">Poivrons rôtis</div><div class="food-qty">100g</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- RÈGLES -->
+<div class="section">
+  <div class="section-title">LES RÈGLES</div>
+  <div class="rules-grid">
+    <div class="rule-card forbidden">
+      <div class="rule-icon">🚫</div>
+      <div class="rule-title">INTERDIT</div>
+      <div class="rule-item">Pain / galettes</div>
+      <div class="rule-item">Pâtes / riz</div>
+      <div class="rule-item">Sucre ajouté</div>
+      <div class="rule-item">Sodas / jus</div>
+      <div class="rule-item">Lait / fromage</div>
+      <div class="rule-item">Friture</div>
+    </div>
+    <div class="rule-card allowed">
+      <div class="rule-icon">✅</div>
+      <div class="rule-title">AUTORISÉ</div>
+      <div class="rule-item">Viandes halal maigres</div>
+      <div class="rule-item">Poissons</div>
+      <div class="rule-item">Œufs</div>
+      <div class="rule-item">Légumes (illimité)</div>
+      <div class="rule-item">Fruits (modéré)</div>
+      <div class="rule-item">Huile d'olive</div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- HYDRATATION -->
+<div class="section">
+  <div class="section-title">HYDRATATION</div>
+  <div class="hydro-bar">
+    <div class="hydro-icon">💧</div>
+    <div class="hydro-text">
+      <h3>2,5 À 3 LITRES D'EAU / JOUR</h3>
+      <p>Commencer avec un grand verre d'eau au réveil. Éviter de boire pendant les repas.</p>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- CONSEILS -->
+<div class="section">
+  <div class="section-title">CONSEILS CLÉS</div>
+
+  <div class="tip-item">
+    <div class="tip-num">01</div>
+    <div>Manger lentement et mâcher correctement — la satiété met 20 minutes à arriver.</div>
+  </div>
+  <div class="tip-item">
+    <div class="tip-num">02</div>
+    <div>Ne pas sauter le petit-déjeuner — c'est le carburant de la journée.</div>
+  </div>
+  <div class="tip-item">
+    <div class="tip-num">03</div>
+    <div>Préparer tes repas à l'avance (meal prep) pour éviter les dérapages.</div>
+  </div>
+  <div class="tip-item">
+    <div class="tip-num">04</div>
+    <div>Même sédentaire, marche 20–30 min/jour — ça accélère la perte de graisse.</div>
+  </div>
+  <div class="tip-item">
+    <div class="tip-num">05</div>
+    <div>Dormir 7–8h minimum. CR7 dort jusqu'à 10h — le sommeil brûle les graisses.</div>
+  </div>
+</div>
+
+<div class="footer">
+  PROGRAMME INSPIRÉ DU RÉGIME DE CRISTIANO RONALDO · ADAPTÉ PERTE DE GRAISSE · HALAL · SANS GLUTEN · SANS LACTOSE<br><br>
+  Ce programme est indicatif. Consulte un nutritionniste pour un suivi personnalisé.
+</div>
+
+</body>
+</html>
